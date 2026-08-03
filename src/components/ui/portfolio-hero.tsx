@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import profilePhoto from "@/assets/isac-office-portrait.png";
+import flowDayImage from "@/assets/flowday-showcase.png";
 import hubLinksImage from "@/assets/hub-links-showcase.png";
 import bolaoImage from "@/assets/bolao-copa.png";
 import advocaciaImage from "@/assets/advocacia-showcase.png";
@@ -33,6 +34,18 @@ const profile = {
 const projects = [
   {
     number: "01",
+    name: "FlowDay",
+    type: "Plataforma de produtividade que transforma tarefas soltas em um dia organizado, com blocos de foco, pausas e assistência inteligente.",
+    year: "2026",
+    image: flowDayImage,
+    url: "https://flowday-app-ten.vercel.app/",
+    external: true,
+    cta: "Organizar meu dia",
+    imagePosition: "center center",
+    stack: "Next.js · TypeScript · IA",
+  },
+  {
+    number: "02",
     name: "Kareen — Hub comercial",
     type: "Hub comercial para criadora de conteúdo, conectando audiência a curso, cupons e propostas de publicidade.",
     year: "2026",
@@ -44,7 +57,7 @@ const projects = [
     stack: "HTML · CSS · JavaScript",
   },
   {
-    number: "02",
+    number: "03",
     name: "Bolão da Copa 2026",
     type: "Plataforma de palpites com ranking ao vivo, pontuação automática e desempenho detalhado de cada participante.",
     year: "2026",
@@ -56,7 +69,7 @@ const projects = [
     stack: "JavaScript · Banco de dados",
   },
   {
-    number: "03",
+    number: "04",
     name: "Júnior Rêgo Advocacia",
     type: "Experiência institucional para escritório jurídico, com áreas de atuação, conteúdo estratégico e contato orientado à conversão.",
     year: "2025",
