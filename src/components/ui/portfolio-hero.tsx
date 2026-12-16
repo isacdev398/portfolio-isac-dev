@@ -12,11 +12,11 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
-import profilePhoto from "@/assets/isac-office-portrait.png";
-import flowDayImage from "@/assets/flowday-showcase.png";
+import profilePhoto from "@/assets/isac-office-portrait.webp";
+import flowDayImage from "@/assets/flowday-showcase.webp";
 import hubLinksImage from "@/assets/hub-links-showcase.png";
-import bolaoImage from "@/assets/bolao-copa.png";
-import advocaciaImage from "@/assets/advocacia-showcase.png";
+import bolaoImage from "@/assets/bolao-copa.webp";
+import advocaciaImage from "@/assets/advocacia-showcase.webp";
 import advcontrolImage from "@/assets/advcontrol-showcase.webp";
 import unhasImage from "@/assets/unhas-de-fada-showcase.webp";
 import atendenteImage from "@/assets/atendente-whatsapp-showcase.webp";
@@ -40,12 +40,49 @@ const profile = {
   personalName: "Isaac Rocha Sampaio",
   role: "Desenvolvedor full-stack",
   intro:
-    "Transformo ideias complexas em soluções digitais elegantes, funcionais e fáceis de usar.",
+    "Crio sites, sistemas e atendentes de WhatsApp para o seu negócio.",
   email: "isacsampa4@gmail.com",
   whatsapp: whatsappLink("Olá, vi seu portfólio e gostaria de conversar sobre um projeto."),
   resume:
     "https://isacsampa.github.io/Portiflio-isac.dev/Curr%C3%ADculo%20isaac%20rocha%20samapaio%20(1).pdf",
 };
+
+const services = [
+  {
+    name: "Site institucional",
+    description: "Apresente sua empresa, mostre o que você faz e receba contatos direto no WhatsApp.",
+  },
+  {
+    name: "Página de vendas",
+    description: "Uma página focada em vender um curso, produto ou serviço, da primeira visita até a compra.",
+  },
+  {
+    name: "Agendamento online",
+    description: "Seu cliente escolhe o serviço e o horário sozinho, e você acompanha a agenda em um painel.",
+  },
+  {
+    name: "Atendente com IA",
+    description: "Um assistente no seu WhatsApp que responde às dúvidas dos clientes a qualquer hora.",
+  },
+  {
+    name: "Sistema sob medida",
+    description: "Clientes, tarefas e financeiro em um só lugar, do jeito que a sua empresa trabalha.",
+  },
+];
+
+const skills = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "JavaScript",
+  "HTML e CSS",
+  "Tailwind CSS",
+  "Python",
+  "Supabase",
+  "Firebase",
+  "Inteligência artificial",
+  "Figma",
+];
 
 type Project = {
   name: string;
@@ -245,6 +282,7 @@ export default function PortfolioHero() {
         <nav aria-label="Navegação principal">
           {[
             ["Início", "#inicio"],
+            ["Serviços", "#servicos"],
             ["Projetos", "#projetos"],
             ["Sobre", "#sobre"],
             ["Contato", "#contato"],
@@ -273,7 +311,7 @@ export default function PortfolioHero() {
             className="identity-card"
             onMouseMove={handleCardMove}
             onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-            style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
+            style={{ transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
           >
             <img className="identity-photo" src={profilePhoto} alt={profile.personalName} />
             <div className="card-shade" aria-hidden="true" />
@@ -288,13 +326,39 @@ export default function PortfolioHero() {
             <MousePointer2 className="card-cursor" size={26} fill="currentColor" aria-hidden="true" />
           </div>
 
-          <p className="hero-role">{profile.role}</p>
-          <p className="hero-intro">{profile.intro}</p>
+          <div className="hero-copy">
+            <p className="hero-role">{profile.role}</p>
+            <p className="hero-intro">{profile.intro}</p>
+          </div>
 
           <a className="scroll-link" href="#projetos">
             Ver trabalhos
             <ArrowDown size={17} aria-hidden="true" />
           </a>
+        </section>
+
+        <section className="services-section" id="servicos">
+          <div className="section-heading">
+            <p><Asterisk size={17} /> Serviços</p>
+            <h2>O que eu<br />crio.</h2>
+            <span>Escolha o que mais se parece com a sua necessidade e me chame para conversar.</span>
+          </div>
+
+          <ul className="services-list">
+            {services.map((service) => (
+              <li key={service.name}>
+                <a
+                  href={whatsappLink(`Olá! Vi seu portfólio e tenho interesse em: ${service.name}.`)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <h3>{service.name}</h3>
+                  <p>{service.description}</p>
+                  <span>Pedir orçamento <ArrowUpRight size={17} aria-hidden="true" /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="projects-section" id="projetos">
@@ -365,7 +429,7 @@ export default function PortfolioHero() {
               interface à lógica que faz tudo funcionar, sempre buscando soluções claras e bem executadas.
             </p>
             <div className="skills" aria-label="Competências">
-              {["HTML5", "CSS3", "JavaScript", "Python", "Figma", "Banco de dados"].map((skill) => (
+              {skills.map((skill) => (
                 <span key={skill}>{skill}</span>
               ))}
             </div>

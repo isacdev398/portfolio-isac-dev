@@ -7,9 +7,36 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta
       name="description"
-      content="Isac Dev — desenvolvimento full-stack e experiências digitais."
+      content="Sites, páginas de vendas, agendamento online, sistemas e atendentes com IA no WhatsApp para o seu negócio."
     />
-    <title>Isac Dev — Desenvolvimento full-stack</title>
+    <link rel="canonical" href="https://portfolio-isac-dev.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Isac Dev" />
+    <meta property="og:url" content="https://portfolio-isac-dev.vercel.app/" />
+    <meta property="og:title" content="Isac Dev — Sites, sistemas e atendentes de WhatsApp" />
+    <meta property="og:description" content="Sites, páginas de vendas, agendamento online, sistemas e atendentes com IA no WhatsApp para o seu negócio." />
+    <meta property="og:image" content="https://portfolio-isac-dev.vercel.app/capa.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Isac Dev: sites, sistemas e atendentes de WhatsApp para o seu negócio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Aplica o tema salvo antes de a página aparecer, para ela não piscar.
+      try {
+        var saved = localStorage.getItem("isac-theme") || localStorage.getItem("isaac-theme");
+        if (saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    />
+    <title>Isac Dev — Sites, sistemas e atendentes de WhatsApp</title>
   </head>
   <body>
     <div id="root"></div>

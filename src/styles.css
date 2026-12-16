@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -154,6 +153,12 @@ a:focus-visible {
   justify-self: center;
 }
 
+/* O ícone do tema ativo fica sobre a bolinha, então usa a cor do fundo. */
+.theme-toggle[aria-pressed="false"] svg:first-child,
+.theme-toggle[aria-pressed="true"] svg:last-child {
+  color: var(--bg);
+}
+
 .theme-knob {
   position: absolute;
   top: 4px;
@@ -203,7 +208,7 @@ a:focus-visible {
   padding: 11px 0;
   border-bottom: 1px solid rgba(255,255,255,.25);
   font-family: "Syne", sans-serif;
-  font-size: clamp(34px, 7vw, 86px);
+  font-size: clamp(32px, min(7vw, 10.5svh), 86px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.055em;
@@ -218,7 +223,7 @@ a:focus-visible {
   align-self: start;
   padding-top: .4em;
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0;
 }
 
@@ -232,7 +237,7 @@ a:focus-visible {
   justify-content: space-between;
   margin-top: auto;
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
@@ -309,7 +314,7 @@ a:focus-visible {
   box-shadow: 0 36px 80px rgba(10, 42, 26, .28);
   transform-style: preserve-3d;
   transition: transform 100ms ease-out, box-shadow 300ms ease;
-  animation: card-in 900ms 350ms cubic-bezier(.16,1,.3,1) both;
+  animation: card-in 900ms 350ms cubic-bezier(.16,1,.3,1) backwards;
 }
 
 .identity-card:hover {
@@ -350,7 +355,7 @@ a:focus-visible {
   width: 72%;
   justify-content: space-between;
   font-family: "DM Mono", monospace;
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: .08em;
   transform: translateX(-50%);
   white-space: nowrap;
@@ -373,20 +378,25 @@ a:focus-visible {
   animation: cursor-float 2.8s ease-in-out infinite;
 }
 
-.hero-role {
+.hero-copy {
   position: absolute;
-  bottom: 120px;
+  bottom: 64px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  width: min(92%, 670px);
+}
+
+.hero-role {
   margin: 0;
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
 
 .hero-intro {
-  position: absolute;
-  bottom: 64px;
-  width: min(92%, 670px);
   margin: 0;
   font-family: "Syne", sans-serif;
   font-size: clamp(18px, 2.2vw, 28px);
@@ -394,6 +404,7 @@ a:focus-visible {
   line-height: 1.15;
   letter-spacing: -.035em;
   text-align: center;
+  text-wrap: balance;
 }
 
 .scroll-link {
@@ -404,13 +415,69 @@ a:focus-visible {
   align-items: center;
   gap: 10px;
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .scroll-link svg {
   animation: arrow-bounce 1.8s ease-in-out infinite;
+}
+
+.services-section {
+  padding: clamp(90px, 12vw, 170px) clamp(20px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+}
+
+.services-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.services-list a {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding 220ms ease, background-color 220ms ease;
+}
+
+.services-list a:hover {
+  padding-inline: 20px;
+  background: var(--accent-soft);
+}
+
+.services-list h3 {
+  margin: 0;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(26px, 3.3vw, 46px);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.services-list p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.services-list a:hover p {
+  color: var(--ink);
+}
+
+.services-list a > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .projects-section {
@@ -433,7 +500,7 @@ a:focus-visible {
   gap: 8px;
   margin: 0;
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -525,7 +592,7 @@ a:focus-visible {
   background: rgba(8,11,19,.3);
   color: white;
   font-family: "DM Mono", monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .07em;
   text-transform: uppercase;
   backdrop-filter: blur(8px);
@@ -558,7 +625,7 @@ a:focus-visible {
   padding-top: 5px;
   color: var(--muted);
   font-family: "DM Mono", monospace;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .project-meta h3 {
@@ -580,7 +647,7 @@ a:focus-visible {
   margin-top: 10px;
   color: var(--accent);
   font-family: "DM Mono", monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .05em;
   text-transform: uppercase;
 }
@@ -615,7 +682,7 @@ a:focus-visible {
 .about-kicker {
   padding-top: 9px;
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -653,7 +720,7 @@ a:focus-visible {
   border: 1px solid var(--line);
   border-radius: 999px;
   font-family: "DM Mono", monospace;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .04em;
   text-transform: uppercase;
 }
@@ -666,7 +733,7 @@ a:focus-visible {
   padding-bottom: 7px;
   border-bottom: 1px solid var(--ink);
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
@@ -723,7 +790,7 @@ a:focus-visible {
   padding-top: 24px;
   border-top: 1px solid rgba(255,255,255,.3);
   font-family: "DM Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
@@ -751,7 +818,7 @@ a:focus-visible {
 .copyright {
   margin-top: 22px !important;
   color: rgba(255,255,255,.72);
-  font-size: 8px !important;
+  font-size: 11px !important;
 }
 
 @keyframes letter-in {
@@ -771,13 +838,32 @@ a:focus-visible {
   50% { transform: translateY(5px); }
 }
 
+@media (max-width: 1100px) {
+  .card-topline,
+  .card-caption {
+    width: 76%;
+    font-size: 9px;
+    letter-spacing: .02em;
+  }
+}
+
 @media (max-width: 850px) {
+  .hero-copy {
+    bottom: 100px;
+  }
+
   .section-heading {
     grid-template-columns: 1fr;
   }
 
   .section-heading > span {
     max-width: 440px;
+  }
+
+  .services-list a {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 26px 0;
   }
 
   .projects-grid {
@@ -851,14 +937,10 @@ a:focus-visible {
     margin-top: -40px;
   }
 
-  .hero-role {
-    bottom: 150px;
-    font-size: 8px;
+  .hero-copy {
+    bottom: 90px;
   }
 
-  .hero-intro {
-    bottom: 86px;
-  }
 
   .scroll-link {
     right: 50%;
@@ -866,6 +948,7 @@ a:focus-visible {
     transform: translateX(50%);
   }
 
+  .services-section,
   .projects-section {
     padding-inline: 16px;
   }
@@ -891,6 +974,7 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .identity-card { transform: none !important; }
   *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
