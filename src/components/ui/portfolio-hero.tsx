@@ -14,7 +14,8 @@ import {
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import profilePhoto from "@/assets/isac-office-portrait.webp";
 import flowDayImage from "@/assets/flowday-showcase.webp";
-import hubLinksImage from "@/assets/hub-links-showcase.png";
+import kareenImage from "@/assets/kareen-showcase.webp";
+import kareenNatalImage from "@/assets/kareen-natal-showcase.webp";
 import advocaciaImage from "@/assets/advocacia-showcase.webp";
 import advcontrolImage from "@/assets/advcontrol-showcase.webp";
 import unhasImage from "@/assets/unhas-de-fada-showcase.webp";
@@ -148,13 +149,14 @@ const projects: Project[] = [
   },
   {
     name: "Kareen — Hub comercial",
-    type: "Hub comercial para criadora de conteúdo, conectando audiência a curso, cupons e propostas de publicidade.",
+    type: "Site em 3D para criadora de conteúdo de beleza: um batom pinta a tela na abertura e leva o público ao curso, aos cupons e às propostas de publicidade.",
     year: "2026",
-    image: hubLinksImage,
+    // O site dela também se enfeita de 1º de dezembro a 6 de janeiro.
+    image: isChristmasSeason() ? kareenNatalImage : kareenImage,
     url: "https://kareenguimaraess.com.br/",
     cta: "Explorar experiência",
     imagePosition: "center center",
-    stack: "HTML · CSS · JavaScript",
+    stack: "Astro · React · Three.js",
   },
   {
     name: "Júnior Rêgo Advocacia",
