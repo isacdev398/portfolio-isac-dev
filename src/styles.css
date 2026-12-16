@@ -460,6 +460,7 @@ a:focus-visible {
 }
 
 .project-card {
+  position: relative;
   grid-column: span 6;
 }
 
@@ -500,7 +501,7 @@ a:focus-visible {
   transition: transform 650ms cubic-bezier(.2,.8,.2,1), filter 350ms ease;
 }
 
-.project-card:first-child .project-art > img {
+.project-art > img[src*="flowday"] {
   object-fit: contain;
 }
 
@@ -582,6 +583,25 @@ a:focus-visible {
   font-size: 9px;
   letter-spacing: .05em;
   text-transform: uppercase;
+}
+
+.project-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding-block: 6px;
+  border-bottom: 1px solid currentColor;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.project-quote svg {
+  transition: transform 180ms ease;
+}
+
+.project-quote:hover svg {
+  transform: translate(2px, -2px);
 }
 
 .about-section {

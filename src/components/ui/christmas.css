@@ -1,0 +1,177 @@
+/* Decoração de Natal. Só aparece quando `isChristmasSeason()` é verdadeiro. */
+:root {
+  --snow: #a9c9b6;
+  --snowbank: #ffffff;
+  --gold: #d99a1c;
+  --wire: #2d6a4f;
+}
+
+:root.dark {
+  --snow: #ffffff;
+  --snowbank: #dfeee5;
+  --gold: #f4c451;
+  --wire: #3f7a5c;
+}
+
+/* Neve: cada floco é uma faixa da altura da seção, com o ponto no topo. */
+.snowfall {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  animation: snow-fall linear infinite;
+}
+
+.snowfall i::before {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--snow);
+  content: "";
+  animation: snow-sway 4s ease-in-out infinite alternate;
+}
+
+/* Cordão de luzes */
+.lights {
+  position: absolute;
+  z-index: -1;
+  top: 80px;
+  left: 50%;
+  display: flex;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.lights svg {
+  flex: none;
+  width: 240px;
+  height: 74px;
+  overflow: visible;
+}
+
+.lights path {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 2;
+}
+
+.lights .socket {
+  fill: var(--wire);
+}
+
+.bulb {
+  animation: bulb-glow 3.2s ease-in-out infinite;
+}
+
+.bulb-0 { --bulb: var(--spark); }
+.bulb-1 { --bulb: var(--gold); }
+.bulb-2 { --bulb: var(--accent); }
+
+.bulb {
+  color: var(--bulb);
+  fill: currentColor;
+  filter: drop-shadow(0 2px 7px currentColor);
+}
+
+/* Gorro na letra "I" */
+.reveal-text > span {
+  position: relative;
+}
+
+.santa-hat {
+  position: absolute;
+  bottom: 77%;
+  left: 50%;
+  width: .46em;
+  height: auto;
+  overflow: visible;
+  transform: translateX(-47%) rotate(-7deg);
+}
+
+/* Neve acumulada */
+.snowbank {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 26px;
+  fill: var(--snowbank);
+  pointer-events: none;
+}
+
+.snowcap {
+  position: absolute;
+  z-index: 3;
+  top: -9px;
+  left: -3px;
+  width: calc(100% + 6px);
+  height: 25px;
+  fill: var(--snowbank);
+  filter: drop-shadow(0 2px 2px rgba(12, 29, 20, .22));
+  pointer-events: none;
+}
+
+/* Pinheiros sobre a linha do rodapé */
+.is-christmas .contact-section {
+  position: relative;
+  isolation: isolate;
+  --snow: #ffffff;
+}
+
+.is-christmas .contact-bottom {
+  position: relative;
+}
+
+.pines {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: clamp(190px, 25vw, 350px);
+  height: auto;
+  pointer-events: none;
+}
+
+.pines .tree { fill: #2d6a4f; }
+.pines .tree-back { fill: #245640; }
+.pines .trunk { fill: #0c2117; }
+.pines .snow { fill: #e6f2eb; }
+.pines .star { fill: #f4c451; }
+.pines .bulb-1 { --bulb: #f4c451; }
+.pines .bulb-2 { --bulb: #9ed6b4; }
+
+@keyframes snow-fall {
+  from { transform: translateY(-3%); }
+  to { transform: translateY(101%); }
+}
+
+@keyframes snow-sway {
+  from { transform: translateX(-9px); }
+  to { transform: translateX(13px); }
+}
+
+@keyframes bulb-glow {
+  50% { opacity: .42; }
+}
+
+@media (max-width: 640px) {
+  .lights { top: 70px; }
+  .lights svg { width: 190px; height: 59px; }
+  .snowfall i:nth-child(2n) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+}
+
+.is-christmas .contact-section > p {
+  text-wrap: balance;
+}

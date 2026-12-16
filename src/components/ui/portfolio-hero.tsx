@@ -11,12 +11,29 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import profilePhoto from "@/assets/isac-office-portrait.png";
 import flowDayImage from "@/assets/flowday-showcase.png";
 import hubLinksImage from "@/assets/hub-links-showcase.png";
 import bolaoImage from "@/assets/bolao-copa.png";
 import advocaciaImage from "@/assets/advocacia-showcase.png";
+import advcontrolImage from "@/assets/advcontrol-showcase.webp";
+import unhasImage from "@/assets/unhas-de-fada-showcase.webp";
+import atendenteImage from "@/assets/atendente-whatsapp-showcase.webp";
+import maquiagemImage from "@/assets/maquiagem-descomplicada-showcase.webp";
+import {
+  ChristmasLights,
+  Pines,
+  SantaHat,
+  Snowbank,
+  SnowCap,
+  Snowfall,
+  isChristmasSeason,
+  upcomingYear,
+} from "@/components/ui/christmas";
+
+const whatsappLink = (message: string) =>
+  `https://wa.me/5586995443162?text=${encodeURIComponent(message)}`;
 
 const profile = {
   brand: "Isac Dev",
@@ -25,69 +42,120 @@ const profile = {
   intro:
     "Transformo ideias complexas em soluções digitais elegantes, funcionais e fáceis de usar.",
   email: "isacsampa4@gmail.com",
-  whatsapp:
-    "https://wa.me/55086995443162?text=Ol%C3%A1%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.",
+  whatsapp: whatsappLink("Olá, vi seu portfólio e gostaria de conversar sobre um projeto."),
   resume:
     "https://isacsampa.github.io/Portiflio-isac.dev/Curr%C3%ADculo%20isaac%20rocha%20samapaio%20(1).pdf",
 };
 
-const projects = [
+type Project = {
+  name: string;
+  type: string;
+  year: string;
+  image: string;
+  /** Sem endereço, o card leva direto para a conversa no WhatsApp. */
+  url?: string;
+  cta: string;
+  imagePosition: string;
+  stack: string;
+};
+
+const projects: Project[] = [
   {
-    number: "01",
+    name: "AdvControl",
+    type: "Sistema online para escritórios de advocacia: prazos, processos, clientes e financeiro organizados em um só lugar.",
+    year: "2026",
+    image: advcontrolImage,
+    url: "https://advcontrol-saas-v5-jet.vercel.app/",
+    cta: "Conhecer o sistema",
+    imagePosition: "center center",
+    stack: "React · TypeScript · Supabase",
+  },
+  {
+    name: "Unhas de Fada",
+    type: "Site com agendamento online em três passos, sem cadastro, e um painel para a profissional cuidar da agenda, das clientes e do financeiro.",
+    year: "2026",
+    image: unhasImage,
+    // O banco de dados do site está fora do ar. Quando o agendamento voltar, acrescente:
+    // url: "https://unhasdefada.vercel.app/",
+    cta: "Quero agendamento online",
+    imagePosition: "center center",
+    stack: "Next.js · TypeScript · Supabase",
+  },
+  {
+    name: "Atendente com IA no WhatsApp",
+    type: "Assistente que responde seus clientes pelo WhatsApp com inteligência artificial e entende até quem manda várias mensagens seguidas.",
+    year: "2026",
+    image: atendenteImage,
+    cta: "Quero um atendente",
+    imagePosition: "center center",
+    stack: "Python · Gemini · WhatsApp",
+  },
+  {
+    name: "Maquiagem Descomplicada",
+    type: "Página de vendas de curso online que apresenta o conteúdo, tira dúvidas e conduz a aluna até a matrícula.",
+    year: "2026",
+    image: maquiagemImage,
+    url: "https://maquiagem-descomplicada2-0.vercel.app/",
+    cta: "Ver página de vendas",
+    imagePosition: "center center",
+    stack: "React · TypeScript · Tailwind CSS",
+  },
+  {
     name: "FlowDay",
     type: "Plataforma de produtividade que transforma tarefas soltas em um dia organizado, com blocos de foco, pausas e assistência inteligente.",
     year: "2026",
     image: flowDayImage,
     url: "https://flowday-app-ten.vercel.app/",
-    external: true,
     cta: "Organizar meu dia",
     imagePosition: "center center",
     stack: "Next.js · TypeScript · IA",
   },
   {
-    number: "02",
     name: "Kareen — Hub comercial",
     type: "Hub comercial para criadora de conteúdo, conectando audiência a curso, cupons e propostas de publicidade.",
     year: "2026",
     image: hubLinksImage,
     url: "https://kareenguimaraess.com.br/",
-    external: true,
     cta: "Explorar experiência",
     imagePosition: "center center",
     stack: "HTML · CSS · JavaScript",
   },
   {
-    number: "03",
+    name: "Júnior Rêgo Advocacia",
+    type: "Experiência institucional para escritório jurídico, com áreas de atuação, conteúdo estratégico e contato orientado à conversão.",
+    year: "2025",
+    image: advocaciaImage,
+    cta: "Criar projeto semelhante",
+    imagePosition: "center top",
+    stack: "React · TypeScript · SEO",
+  },
+  {
     name: "Bolão da Copa 2026",
     type: "Plataforma de palpites com ranking ao vivo, pontuação automática e desempenho detalhado de cada participante.",
     year: "2026",
     image: bolaoImage,
     url: "https://bolaocopa-2026.onrender.com/",
-    external: true,
     cta: "Acompanhar ranking",
     imagePosition: "center top",
     stack: "JavaScript · Banco de dados",
   },
-  {
-    number: "04",
-    name: "Júnior Rêgo Advocacia",
-    type: "Experiência institucional para escritório jurídico, com áreas de atuação, conteúdo estratégico e contato orientado à conversão.",
-    year: "2025",
-    image: advocaciaImage,
-    url: "#contato",
-    external: false,
-    cta: "Criar projeto semelhante",
-    imagePosition: "center top",
-    stack: "React · TypeScript · SEO",
-  },
 ];
 
-function RevealText({ children, delay = 0 }: { children: string; delay?: number }) {
+function RevealText({
+  children,
+  delay = 0,
+  firstLetterTopper,
+}: {
+  children: string;
+  delay?: number;
+  firstLetterTopper?: ReactNode;
+}) {
   return (
     <span className="reveal-text" style={{ animationDelay: `${delay}ms` }}>
       {children.split("").map((letter, index) => (
         <span key={`${letter}-${index}`} style={{ animationDelay: `${delay + index * 55}ms` }}>
           {letter === " " ? "\u00a0" : letter}
+          {index === 0 && firstLetterTopper}
         </span>
       ))}
     </span>
@@ -117,6 +185,7 @@ export default function PortfolioHero() {
     return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
   });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [christmas] = useState(() => isChristmasSeason());
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -146,7 +215,7 @@ export default function PortfolioHero() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className="site-shell">
+    <div className={`site-shell ${christmas ? "is-christmas" : ""}`}>
       <header className={`site-header ${menuOpen ? "menu-is-open" : ""}`}>
         <button
           type="button"
@@ -194,8 +263,9 @@ export default function PortfolioHero() {
 
       <main>
         <section className="hero" id="inicio">
+          {christmas && <><Snowfall /><ChristmasLights /><Snowbank /></>}
           <h1 className="hero-name" aria-label={profile.brand}>
-            <div><RevealText>ISAC</RevealText></div>
+            <div><RevealText firstLetterTopper={christmas && <SantaHat />}>ISAC</RevealText></div>
             <div><RevealText delay={150}>DEV</RevealText></div>
           </h1>
 
@@ -235,37 +305,54 @@ export default function PortfolioHero() {
           </div>
 
           <div className="projects-grid">
-            {projects.map((project) => (
-              <a
-                className="project-card"
-                href={project.url}
-                target={project.external ? "_blank" : undefined}
-                rel={project.external ? "noreferrer" : undefined}
-                aria-label={project.external
-                  ? `${project.name}: abrir projeto em nova aba`
-                  : `${project.name}: solicitar um projeto semelhante`}
-                key={project.name}
-              >
-                <div className="project-art">
-                  <img
-                    src={project.image}
-                    alt={`Tela do projeto ${project.name}`}
-                    style={{ objectPosition: project.imagePosition }}
-                  />
-                  <span className="project-visit">{project.cta}</span>
-                  <ArrowUpRight className="project-arrow" aria-hidden="true" />
-                </div>
-                <div className="project-meta">
-                  <span>{project.number}</span>
-                  <div>
-                    <h3>{project.name}</h3>
-                    <p>{project.type}</p>
-                    <small>{project.stack}</small>
+            {projects.map((project, index) => {
+              const similarProject = whatsappLink(
+                `Olá! Vi o projeto ${project.name} no seu portfólio e quero algo parecido para o meu negócio.`,
+              );
+
+              return (
+                <article className="project-card" key={project.name}>
+                  {christmas && <SnowCap />}
+                  <a
+                    className="project-art"
+                    href={project.url ?? similarProject}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={project.url
+                      ? `${project.cta}: abrir ${project.name} em nova aba`
+                      : `${project.cta}: conversar pelo WhatsApp`}
+                  >
+                    <img
+                      src={project.image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: project.imagePosition }}
+                    />
+                    <span className="project-visit">{project.cta}</span>
+                    <ArrowUpRight className="project-arrow" aria-hidden="true" />
+                  </a>
+                  <div className="project-meta">
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3>{project.name}</h3>
+                      <p>{project.type}</p>
+                      <small>{project.stack}</small>
+                      <a
+                        className="project-quote"
+                        href={similarProject}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Quero um projeto como ${project.name}: conversar pelo WhatsApp`}
+                      >
+                        Quero um projeto assim <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    </div>
+                    <time>{project.year}</time>
                   </div>
-                  <time>{project.year}</time>
-                </div>
-              </a>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -289,7 +376,8 @@ export default function PortfolioHero() {
         </section>
 
         <section className="contact-section" id="contato">
-          <p>Tem uma ideia em mente?</p>
+          {christmas && <Snowfall />}
+          <p>{christmas ? `Boas festas! Comece ${upcomingYear()} com seu projeto no ar.` : "Tem uma ideia em mente?"}</p>
           <a
             href={profile.whatsapp}
             target="_blank"
@@ -299,6 +387,7 @@ export default function PortfolioHero() {
             Vamos criar<br />algo marcante.<ArrowUpRight aria-hidden="true" />
           </a>
           <div className="contact-bottom">
+            {christmas && <Pines />}
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <div>
               <a href="https://github.com/isacsampa" target="_blank" rel="noreferrer">GitHub</a>
