@@ -159,12 +159,13 @@ const projects: Project[] = [
   },
   {
     name: "Júnior Rêgo Advocacia",
-    type: "Experiência institucional para escritório jurídico, com áreas de atuação, conteúdo estratégico e contato orientado à conversão.",
-    year: "2025",
+    type: "Site institucional para escritório de advocacia, com estátua da Justiça em 3D, áreas de atuação, dúvidas frequentes e contato direto pelo WhatsApp.",
+    year: "2026",
     image: advocaciaImage,
-    cta: "Criar projeto semelhante",
-    imagePosition: "center top",
-    stack: "React · TypeScript · SEO",
+    url: "https://regojunioradv.vercel.app/",
+    cta: "Visitar o site",
+    imagePosition: "center center",
+    stack: "Astro · Three.js · SEO",
   },
   {
     name: "Bolão da Copa 2026",
