@@ -15,7 +15,6 @@ import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type R
 import profilePhoto from "@/assets/isac-office-portrait.webp";
 import flowDayImage from "@/assets/flowday-showcase.webp";
 import hubLinksImage from "@/assets/hub-links-showcase.png";
-import bolaoImage from "@/assets/bolao-copa.webp";
 import advocaciaImage from "@/assets/advocacia-showcase.webp";
 import advcontrolImage from "@/assets/advcontrol-showcase.webp";
 import unhasImage from "@/assets/unhas-de-fada-showcase.webp";
@@ -166,16 +165,6 @@ const projects: Project[] = [
     cta: "Visitar o site",
     imagePosition: "center center",
     stack: "Astro · Three.js · SEO",
-  },
-  {
-    name: "Bolão da Copa 2026",
-    type: "Plataforma de palpites com ranking ao vivo, pontuação automática e desempenho detalhado de cada participante.",
-    year: "2026",
-    image: bolaoImage,
-    url: "https://bolaocopa-2026.onrender.com/",
-    cta: "Acompanhar ranking",
-    imagePosition: "center top",
-    stack: "JavaScript · Banco de dados",
   },
 ];
 
