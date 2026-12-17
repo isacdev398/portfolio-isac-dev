@@ -6,12 +6,13 @@ import {
   Code2,
   FileDown,
   Menu,
+  MessageCircle,
   Moon,
   MousePointer2,
   Sun,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import profilePhoto from "@/assets/isac-office-portrait.webp";
 import flowDayImage from "@/assets/flowday-showcase.webp";
 import kareenImage from "@/assets/kareen-showcase.webp";
@@ -26,11 +27,11 @@ import {
   Pines,
   SantaHat,
   Snowbank,
-  SnowCap,
   Snowfall,
   isChristmasSeason,
   upcomingYear,
 } from "@/components/ui/christmas";
+import { allowsMotion, useCinema } from "@/components/ui/cinema";
 
 const whatsappLink = (message: string) =>
   `https://wa.me/5586995443162?text=${encodeURIComponent(message)}`;
@@ -191,6 +192,28 @@ function RevealText({
   );
 }
 
+/** Título que sobe linha por linha de dentro de uma máscara. */
+function MaskLines({ lines }: { lines: ReactNode[] }) {
+  return (
+    <>
+      {lines.map((line, index) => (
+        <span className="mask-line" key={index}><span>{line}</span></span>
+      ))}
+    </>
+  );
+}
+
+/** Separa o texto em palavras para cada uma acender durante a leitura. */
+function Words({ children }: { children: string }) {
+  return (
+    <>
+      {children.split(" ").map((word, index) => (
+        <span className="word" key={index}>{word} </span>
+      ))}
+    </>
+  );
+}
+
 function ThemeToggle({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
   return (
     <button
@@ -215,7 +238,25 @@ export default function PortfolioHero() {
   });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [christmas] = useState(() => isChristmasSeason());
+  const [cinema] = useState(allowsMotion);
+  const [showWhatsapp, setShowWhatsapp] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const lenis = useCinema(shellRef, cinema);
+
+  // Botão fixo do WhatsApp: aparece depois da abertura e sai de cena no contato,
+  // onde o convite grande já está na tela.
+  useEffect(() => {
+    const shell = shellRef.current;
+    if (!shell) return;
+    const inView = new Map<Element, boolean>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => inView.set(entry.target, entry.isIntersecting));
+      setShowWhatsapp(![...inView.values()].some(Boolean));
+    });
+    shell.querySelectorAll(".hero, .contact-section").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -225,13 +266,15 @@ export default function PortfolioHero() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (menuOpen) lenis.current?.stop();
+    else lenis.current?.start();
     const close = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
     window.addEventListener("keydown", close);
     return () => {
       window.removeEventListener("keydown", close);
       document.body.style.overflow = "";
     };
-  }, [menuOpen]);
+  }, [menuOpen, lenis]);
 
   const handleCardMove = (event: ReactMouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -244,7 +287,25 @@ export default function PortfolioHero() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className={`site-shell ${christmas ? "is-christmas" : ""}`}>
+    <div
+      ref={shellRef}
+      className={`site-shell ${christmas ? "is-christmas" : ""} ${cinema ? "is-cinema" : ""}`}
+    >
+      {/* A abertura (faixas de cinema) fica no index.html, para existir desde o primeiro quadro. */}
+      {cinema && <div className="film-grain" aria-hidden="true" />}
+
+      <a
+        className={`float-whatsapp ${showWhatsapp && !menuOpen ? "is-visible" : ""}`}
+        href={profile.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Conversar pelo WhatsApp"
+        tabIndex={showWhatsapp && !menuOpen ? 0 : -1}
+      >
+        <MessageCircle size={18} aria-hidden="true" />
+        <span>WhatsApp</span>
+      </a>
+
       <header className={`site-header ${menuOpen ? "menu-is-open" : ""}`}>
         <button
           type="button"
@@ -295,27 +356,30 @@ export default function PortfolioHero() {
         <section className="hero" id="inicio">
           {christmas && <><Snowfall /><ChristmasLights /><Snowbank /></>}
           <h1 className="hero-name" aria-label={profile.brand}>
-            <div><RevealText firstLetterTopper={christmas && <SantaHat />}>ISAC</RevealText></div>
-            <div><RevealText delay={150}>DEV</RevealText></div>
+            {/* Com a abertura de cinema, as letras esperam a tela clarear. */}
+            <div><RevealText delay={cinema ? 450 : 0} firstLetterTopper={christmas && <SantaHat />}>ISAC</RevealText></div>
+            <div><RevealText delay={cinema ? 600 : 150}>DEV</RevealText></div>
           </h1>
 
-          <div
-            className="identity-card"
-            onMouseMove={handleCardMove}
-            onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-            style={{ transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
-          >
-            <img className="identity-photo" src={profilePhoto} alt={profile.personalName} />
-            <div className="card-shade" aria-hidden="true" />
-            <div className="card-topline">
-              <Code2 size={18} aria-hidden="true" />
-              <span>ISAC.DEV</span>
+          <div className="identity-stage">
+            <div
+              className="identity-card"
+              onMouseMove={handleCardMove}
+              onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+              style={{ transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
+            >
+              <img className="identity-photo" src={profilePhoto} alt={profile.personalName} />
+              <div className="card-shade" aria-hidden="true" />
+              <div className="card-topline">
+                <Code2 size={18} aria-hidden="true" />
+                <span>ISAC.DEV</span>
+              </div>
+              <div className="card-caption">
+                <span>FULL-STACK</span>
+                <span>BRASIL</span>
+              </div>
+              <MousePointer2 className="card-cursor" size={26} fill="currentColor" aria-hidden="true" />
             </div>
-            <div className="card-caption">
-              <span>FULL-STACK</span>
-              <span>BRASIL</span>
-            </div>
-            <MousePointer2 className="card-cursor" size={26} fill="currentColor" aria-hidden="true" />
           </div>
 
           <div className="hero-copy">
@@ -330,83 +394,95 @@ export default function PortfolioHero() {
         </section>
 
         <section className="services-section" id="servicos">
-          <div className="section-heading">
-            <p><Asterisk size={17} /> Serviços</p>
-            <h2>O que eu<br />crio.</h2>
-            <span>Escolha o que mais se parece com a sua necessidade e me chame para conversar.</span>
-          </div>
+          <div className="services-track">
+            <div className="services-intro" data-reveal>
+              <p><Asterisk size={17} /> Serviços</p>
+              <h2><MaskLines lines={["O que eu", "crio."]} /></h2>
+              <span>Escolha o que mais se parece com a sua necessidade e me chame para conversar.</span>
+            </div>
 
-          <ul className="services-list">
-            {services.map((service) => (
-              <li key={service.name}>
-                <a
-                  href={whatsappLink(`Olá! Vi seu portfólio e tenho interesse em: ${service.name}.`)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <h3>{service.name}</h3>
-                  <p>{service.description}</p>
-                  <span>Pedir orçamento <ArrowUpRight size={17} aria-hidden="true" /></span>
-                </a>
-              </li>
-            ))}
-          </ul>
+            <ul className="services-list">
+              {services.map((service) => (
+                <li className="service-panel" key={service.name}>
+                  <a
+                    href={whatsappLink(`Olá! Vi seu portfólio e tenho interesse em: ${service.name}.`)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
+                    <span>Pedir orçamento <ArrowUpRight size={17} aria-hidden="true" /></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="services-progress" aria-hidden="true"><i /></div>
         </section>
 
         <section className="projects-section" id="projetos">
-          <div className="section-heading">
+          <div className="projects-title" data-reveal>
+            {christmas && <Snowfall />}
             <p><Asterisk size={17} /> Seleção</p>
-            <h2>Projetos com<br />intenção.</h2>
+            <h2><MaskLines lines={["Projetos com", "intenção."]} /></h2>
             <span>Projetos reais que unem desenvolvimento, clareza e uma boa experiência.</span>
           </div>
 
-          <div className="projects-grid">
+          <div className="scenes">
             {projects.map((project, index) => {
               const similarProject = whatsappLink(
                 `Olá! Vi o projeto ${project.name} no seu portfólio e quero algo parecido para o meu negócio.`,
               );
 
               return (
-                <article className="project-card" key={project.name}>
-                  {christmas && <SnowCap />}
-                  <a
-                    className="project-art"
-                    href={project.url ?? similarProject}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={project.url
-                      ? `${project.cta}: abrir ${project.name} em nova aba`
-                      : `${project.cta}: conversar pelo WhatsApp`}
-                  >
-                    <img
-                      src={project.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      style={{ objectPosition: project.imagePosition }}
-                    />
-                    <span className="project-visit">{project.cta}</span>
-                    <ArrowUpRight className="project-arrow" aria-hidden="true" />
-                  </a>
-                  <div className="project-meta">
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h3>{project.name}</h3>
-                      <p>{project.type}</p>
-                      <small>{project.stack}</small>
+                <Fragment key={project.name}>
+                  <i className="scene-mark" aria-hidden="true" />
+                  <article className="scene">
+                    <div className="scene-inner">
                       <a
-                        className="project-quote"
-                        href={similarProject}
+                        className="scene-frame"
+                        href={project.url ?? similarProject}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`Quero um projeto como ${project.name}: conversar pelo WhatsApp`}
+                        aria-label={project.url
+                          ? `${project.cta}: abrir ${project.name} em nova aba`
+                          : `${project.cta}: conversar pelo WhatsApp`}
                       >
-                        Quero um projeto assim <ArrowUpRight size={15} aria-hidden="true" />
+                        <img
+                          src={project.image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          style={{ objectPosition: project.imagePosition }}
+                        />
+                        <span className="project-visit">
+                          {project.cta} <ArrowUpRight size={15} aria-hidden="true" />
+                        </span>
                       </a>
+                      <div className="scene-credits">
+                        <span className="scene-count">
+                          {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+                          <time>{project.year}</time>
+                        </span>
+                        <h3>{project.name}</h3>
+                        <div className="scene-about">
+                          <p>{project.type}</p>
+                          <small>{project.stack}</small>
+                          <a
+                            className="project-quote"
+                            href={similarProject}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`Quero um projeto como ${project.name}: conversar pelo WhatsApp`}
+                          >
+                            Quero um projeto assim <ArrowUpRight size={15} aria-hidden="true" />
+                          </a>
+                        </div>
+                      </div>
+                      <div className="scene-shade" aria-hidden="true" />
                     </div>
-                    <time>{project.year}</time>
-                  </div>
-                </article>
+                  </article>
+                </Fragment>
               );
             })}
           </div>
@@ -415,10 +491,13 @@ export default function PortfolioHero() {
         <section className="about-section" id="sobre">
           <div className="about-kicker">Um pouco sobre mim</div>
           <div className="about-copy">
-            <h2>Design que faz sentido.<br /><em>Código que funciona.</em></h2>
+            <h2 data-reveal>
+              <MaskLines lines={["Design que faz sentido.", <em key="code">Código que funciona.</em>]} />
+            </h2>
             <p>
-              Sou Isaac, profissional por trás da Isac Dev. Crio experiências web completas, da
-              interface à lógica que faz tudo funcionar, sempre buscando soluções claras e bem executadas.
+              <Words>
+                Sou Isaac, profissional por trás da Isac Dev. Crio experiências web completas, da interface à lógica que faz tudo funcionar, sempre buscando soluções claras e bem executadas.
+              </Words>
             </p>
             <div className="skills" aria-label="Competências">
               {skills.map((skill) => (
@@ -439,8 +518,9 @@ export default function PortfolioHero() {
             target="_blank"
             rel="noreferrer"
             aria-label="Conversar com a Isac Dev pelo WhatsApp"
+            data-reveal
           >
-            Vamos criar<br />algo marcante.<ArrowUpRight aria-hidden="true" />
+            <MaskLines lines={["Vamos criar", <>algo marcante.<ArrowUpRight aria-hidden="true" /></>]} />
           </a>
           <div className="contact-bottom">
             {christmas && <Pines />}
