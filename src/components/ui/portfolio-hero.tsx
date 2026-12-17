@@ -87,6 +87,8 @@ const skills = [
 
 type Project = {
   name: string;
+  /** Nome no letreiro, com pontos onde a palavra pode quebrar (\u00ad mostra hífen só se precisar). */
+  title?: string;
   type: string;
   year: string;
   image: string;
@@ -130,6 +132,7 @@ const projects: Project[] = [
   },
   {
     name: "Maquiagem Descomplicada",
+    title: "Maquiagem Descom\u00adpli\u00adcada",
     type: "Página de vendas de curso online que apresenta o conteúdo, tira dúvidas e conduz a aluna até a matrícula.",
     year: "2026",
     image: maquiagemImage,
@@ -161,6 +164,7 @@ const projects: Project[] = [
   },
   {
     name: "Júnior Rêgo Advocacia",
+    title: "Júnior Rêgo Advo\u00adcacia",
     type: "Site institucional para escritório de advocacia, com estátua da Justiça em 3D, áreas de atuação, dúvidas frequentes e contato direto pelo WhatsApp.",
     year: "2026",
     image: advocaciaImage,
@@ -464,7 +468,7 @@ export default function PortfolioHero() {
                           {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
                           <time>{project.year}</time>
                         </span>
-                        <h3>{project.name}</h3>
+                        <h3>{project.title ?? project.name}</h3>
                         <div className="scene-about">
                           <p>{project.type}</p>
                           <small>{project.stack}</small>
