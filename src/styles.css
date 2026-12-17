@@ -1098,6 +1098,12 @@ html.lenis {
   100% { transform: translate(0, 0); }
 }
 
+/* Seção fora da tela: animações pausadas. */
+.is-offscreen *,
+.is-offscreen *::before {
+  animation-play-state: paused !important;
+}
+
 @keyframes letter-in {
   to { opacity: 1; filter: blur(0); transform: translateY(0); }
 }

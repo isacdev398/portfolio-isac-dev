@@ -16,12 +16,19 @@ import { Fragment, useEffect, useRef, useState, type MouseEvent as ReactMouseEve
 import profilePhoto from "@/assets/isac-office-portrait.webp";
 import flowDayImage from "@/assets/flowday-showcase.webp";
 import kareenImage from "@/assets/kareen-showcase.webp";
+import kareenImageSmall from "@/assets/kareen-showcase-800.webp";
 import kareenNatalImage from "@/assets/kareen-natal-showcase.webp";
+import kareenNatalImageSmall from "@/assets/kareen-natal-showcase-800.webp";
 import advocaciaImage from "@/assets/advocacia-showcase.webp";
+import advocaciaImageSmall from "@/assets/advocacia-showcase-800.webp";
 import advcontrolImage from "@/assets/advcontrol-showcase.webp";
+import advcontrolImageSmall from "@/assets/advcontrol-showcase-800.webp";
 import unhasImage from "@/assets/unhas-de-fada-showcase.webp";
+import unhasImageSmall from "@/assets/unhas-de-fada-showcase-800.webp";
 import atendenteImage from "@/assets/atendente-whatsapp-showcase.webp";
+import atendenteImageSmall from "@/assets/atendente-whatsapp-showcase-800.webp";
 import maquiagemImage from "@/assets/maquiagem-descomplicada-showcase.webp";
+import maquiagemImageSmall from "@/assets/maquiagem-descomplicada-showcase-800.webp";
 import {
   ChristmasLights,
   Pines,
@@ -31,7 +38,7 @@ import {
   isChristmasSeason,
   upcomingYear,
 } from "@/components/ui/christmas";
-import { allowsMotion, useCinema } from "@/components/ui/cinema";
+import { allowsMotion, hasFinePointer, useCinema } from "@/components/ui/cinema";
 
 const whatsappLink = (message: string) =>
   `https://wa.me/5586995443162?text=${encodeURIComponent(message)}`;
@@ -92,6 +99,8 @@ type Project = {
   type: string;
   year: string;
   image: string;
+  /** Mesma imagem com 800 px de largura, para telas pequenas. */
+  imageSmall?: string;
   /** Sem endereço, o card leva direto para a conversa no WhatsApp. */
   url?: string;
   cta: string;
@@ -105,6 +114,7 @@ const projects: Project[] = [
     type: "Sistema online para escritórios de advocacia: prazos, processos, clientes e financeiro organizados em um só lugar.",
     year: "2026",
     image: advcontrolImage,
+    imageSmall: advcontrolImageSmall,
     url: "https://advcontrol-saas-v5-jet.vercel.app/",
     cta: "Conhecer o sistema",
     imagePosition: "center center",
@@ -115,6 +125,7 @@ const projects: Project[] = [
     type: "Site com agendamento online em três passos, sem cadastro, e um painel para a profissional cuidar da agenda, das clientes e do financeiro.",
     year: "2026",
     image: unhasImage,
+    imageSmall: unhasImageSmall,
     // O banco de dados do site está fora do ar. Quando o agendamento voltar, acrescente:
     // url: "https://unhasdefada.vercel.app/",
     cta: "Quero agendamento online",
@@ -126,6 +137,7 @@ const projects: Project[] = [
     type: "Assistente que responde seus clientes pelo WhatsApp com inteligência artificial e entende até quem manda várias mensagens seguidas.",
     year: "2026",
     image: atendenteImage,
+    imageSmall: atendenteImageSmall,
     cta: "Quero um atendente",
     imagePosition: "center center",
     stack: "Python · Gemini · WhatsApp",
@@ -136,6 +148,7 @@ const projects: Project[] = [
     type: "Página de vendas de curso online que apresenta o conteúdo, tira dúvidas e conduz a aluna até a matrícula.",
     year: "2026",
     image: maquiagemImage,
+    imageSmall: maquiagemImageSmall,
     url: "https://maquiagem-descomplicada2-0.vercel.app/",
     cta: "Ver página de vendas",
     imagePosition: "center center",
@@ -157,6 +170,7 @@ const projects: Project[] = [
     year: "2026",
     // O site dela também se enfeita de 1º de dezembro a 6 de janeiro.
     image: isChristmasSeason() ? kareenNatalImage : kareenImage,
+    imageSmall: isChristmasSeason() ? kareenNatalImageSmall : kareenImageSmall,
     url: "https://kareenguimaraess.com.br/",
     cta: "Explorar experiência",
     imagePosition: "center center",
@@ -168,6 +182,7 @@ const projects: Project[] = [
     type: "Site institucional para escritório de advocacia, com estátua da Justiça em 3D, áreas de atuação, dúvidas frequentes e contato direto pelo WhatsApp.",
     year: "2026",
     image: advocaciaImage,
+    imageSmall: advocaciaImageSmall,
     url: "https://regojunioradv.vercel.app/",
     cta: "Visitar o site",
     imagePosition: "center center",
@@ -243,10 +258,22 @@ export default function PortfolioHero() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [christmas] = useState(() => isChristmasSeason());
   const [cinema] = useState(allowsMotion);
+  const [grain] = useState(() => allowsMotion() && hasFinePointer());
   const [showWhatsapp, setShowWhatsapp] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const lenis = useCinema(shellRef, cinema);
+
+  // Seção fora da tela não anima: economiza bateria e deixa a rolagem leve.
+  useEffect(() => {
+    const shell = shellRef.current;
+    if (!shell) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-offscreen", !entry.isIntersecting));
+    }, { rootMargin: "100px 0px" });
+    shell.querySelectorAll(".hero, .projects-title, .contact-section").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   // Botão fixo do WhatsApp: aparece depois da abertura e sai de cena no contato,
   // onde o convite grande já está na tela.
@@ -296,7 +323,7 @@ export default function PortfolioHero() {
       className={`site-shell ${christmas ? "is-christmas" : ""} ${cinema ? "is-cinema" : ""}`}
     >
       {/* A abertura (faixas de cinema) fica no index.html, para existir desde o primeiro quadro. */}
-      {cinema && <div className="film-grain" aria-hidden="true" />}
+      {grain && <div className="film-grain" aria-hidden="true" />}
 
       <a
         className={`float-whatsapp ${showWhatsapp && !menuOpen ? "is-visible" : ""}`}
@@ -454,6 +481,10 @@ export default function PortfolioHero() {
                       >
                         <img
                           src={project.image}
+                          srcSet={project.imageSmall && `${project.imageSmall} 800w, ${project.image} 1200w`}
+                          sizes="(max-width: 850px) 92vw, 56vw"
+                          width={1200}
+                          height={900}
                           alt=""
                           loading="lazy"
                           decoding="async"

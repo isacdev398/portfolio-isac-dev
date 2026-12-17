@@ -16,49 +16,73 @@ export function upcomingYear(date = new Date()) {
   return date.getMonth() === 11 ? date.getFullYear() + 1 : date.getFullYear();
 }
 
-// Valores fixos (sem Math.random) para a neve não "pular" a cada renderização.
-const flakes = Array.from({ length: 44 }, (_, index) => {
-  const spread = (index * 61.8034) % 100;
-  const duration = 11 + ((index * 7) % 13);
-  return {
-    left: `${spread}%`,
-    opacity: 0.45 + ((index * 3) % 6) / 10,
-    animationDuration: `${duration}s`,
-    animationDelay: `${-((index * 5.3) % duration)}s`,
-    "--size": `${3 + ((index * 5) % 6)}px`,
-  } as React.CSSProperties;
-});
+/**
+ * Neve leve: em vez de um elemento animado por floco, são 3 camadas com flocos
+ * desenhados num ladrilho que se repete. Cada camada desce numa velocidade
+ * (fundo devagar, frente mais rápido) e o navegador só desliza a camada pronta.
+ */
+function flakeTile(size: number, count: number, rMin: number, rMax: number, seed: number) {
+  let state = seed;
+  const random = () => (state = (state * 9301 + 49297) % 233280) / 233280;
+  const dots = Array.from({ length: count }, () => {
+    const r = rMin + random() * (rMax - rMin);
+    const cx = r + random() * (size - 2 * r);
+    const cy = r + random() * (size - 2 * r);
+    return `<circle cx='${cx.toFixed(1)}' cy='${cy.toFixed(1)}' r='${r.toFixed(1)}'/>`;
+  }).join("");
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}'>${dots}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+const snowLayers = [
+  { tile: 360, flakes: 5, r: [1.2, 2], seconds: 30, opacity: 0.5, seed: 7 },
+  { tile: 430, flakes: 4, r: [1.8, 3], seconds: 19, opacity: 0.75, seed: 21 },
+  { tile: 540, flakes: 3, r: [2.6, 4], seconds: 13, opacity: 0.95, seed: 42 },
+].map(({ tile, flakes, r, seconds, opacity, seed }) => ({
+  "--flakes": flakeTile(tile, flakes, r[0], r[1], seed),
+  "--tile": `${tile}px`,
+  animationDuration: `${seconds}s`,
+  opacity,
+}) as React.CSSProperties);
 
 export function Snowfall() {
   return (
     <div className="snowfall" aria-hidden="true">
-      {flakes.map((style, index) => <i key={index} style={style} />)}
+      {snowLayers.map((style, index) => <i key={index} style={style} />)}
     </div>
   );
 }
 
+const SWAGS = 16;
 const bulbPositions = [0.1, 0.3, 0.5, 0.7, 0.9];
+const bulbs = Array.from({ length: SWAGS }, (_, swag) => bulbPositions.map((t, index) => ({
+  order: swag * bulbPositions.length + index,
+  transform: `translate(${swag * 240 + 240 * t} ${4 + 144 * t * (1 - t)}) rotate(${(0.5 - t) * -34})`,
+}))).flat();
+const lightsView = `0 0 ${SWAGS * 240} 74`;
 
+/**
+ * Cordão de luzes: o fio fica parado numa camada e as lâmpadas de cada cor
+ * ficam numa camada própria que pisca inteira, como um pisca-pisca de verdade.
+ * Piscar uma camada inteira é barato; piscar 80 lâmpadas soltas obrigava a
+ * redesenhar o cordão a cada quadro.
+ */
 export function ChristmasLights() {
   return (
     <div className="lights" aria-hidden="true">
-      {Array.from({ length: 16 }, (_, swag) => (
-        <svg viewBox="0 0 240 74" key={swag}>
-          <path d="M0 4Q120 76 240 4" />
-          {bulbPositions.map((t, index) => {
-            const order = swag * bulbPositions.length + index;
-            const y = 4 + 144 * t * (1 - t);
-            return (
-              <g key={t} transform={`translate(${240 * t} ${y}) rotate(${(0.5 - t) * -34})`}>
-                <rect className="socket" x="-3.5" y="-2" width="7" height="7" rx="1.5" />
-                <path
-                  className={`bulb bulb-${order % 3}`}
-                  style={{ animationDelay: `${-((order * 0.9) % 3.2)}s`, stroke: "none", fill: "currentColor" }}
-                  d="M-3.5 5C-9 11-7 18 0 23C7 18 9 11 3.5 5Z"
-                />
-              </g>
-            );
-          })}
+      <svg className="lights-layer" viewBox={lightsView}>
+        {Array.from({ length: SWAGS }, (_, swag) => (
+          <path className="wire" key={swag} d={`M${swag * 240} 4Q${swag * 240 + 120} 76 ${swag * 240 + 240} 4`} />
+        ))}
+        {bulbs.map(({ order, transform }) => (
+          <rect className="socket" key={order} transform={transform} x="-3.5" y="-2" width="7" height="7" rx="1.5" />
+        ))}
+      </svg>
+      {[0, 1, 2].map((color) => (
+        <svg className={`lights-layer bulb-layer bulb-${color}`} viewBox={lightsView} key={color}>
+          {bulbs.filter(({ order }) => order % 3 === color).map(({ order, transform }) => (
+            <path key={order} transform={transform} d="M-3.5 5C-9 11-7 18 0 23C7 18 9 11 3.5 5Z" />
+          ))}
         </svg>
       ))}
     </div>
