@@ -539,9 +539,13 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: min(46vw, 620px);
+  width: min(42vw, 640px);
   margin: 0;
   padding: 0 clamp(20px, 5vw, 72px);
+}
+
+.is-cinema .services-intro h2 {
+  font-size: clamp(52px, 6.4vw, 96px);
 }
 
 .is-cinema .services-list {
@@ -551,7 +555,7 @@ a:focus-visible {
 
 .is-cinema .service-panel {
   display: flex;
-  width: clamp(340px, 44vw, 640px);
+  width: clamp(320px, 34vw, 500px);
   border-left: 1px solid var(--line);
 }
 
@@ -575,8 +579,8 @@ a:focus-visible {
 }
 
 .is-cinema .service-panel h3 {
-  font-size: clamp(44px, 5.6vw, 92px);
-  line-height: .92;
+  font-size: clamp(40px, 4.2vw, 72px);
+  line-height: .95;
   letter-spacing: -.07em;
   text-wrap: balance;
 }
@@ -631,7 +635,7 @@ a:focus-visible {
 }
 
 .projects-title h2 {
-  font-size: clamp(60px, 11vw, 170px);
+  font-size: clamp(56px, 9vw, 140px);
 }
 
 .scene-mark {
@@ -657,18 +661,29 @@ a:focus-visible {
 
 .scene-inner {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(300px, .85fr) 1.6fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
   overflow: hidden;
   height: 100%;
+  padding: 96px clamp(20px, 5vw, 72px) 56px;
   background: var(--stage);
   transform-origin: 50% 0;
 }
 
+/* O site aparece na proporção real do print (4:3), sem cortar nem ampliar. */
 .scene-frame {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  order: 2;
   display: block;
   overflow: hidden;
+  justify-self: end;
+  width: min(100%, calc((100svh - 152px) * 4 / 3));
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
   background: #0d1b13;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, .45);
 }
 
 .scene-frame img {
@@ -683,23 +698,18 @@ a:focus-visible {
   object-fit: contain;
 }
 
-/* Vinheta e sombra de baixo, para o letreiro ficar legível sobre o site. */
 .scene-frame::after {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to top, rgba(3, 10, 6, .97) 0%, rgba(3, 10, 6, .9) 26%, rgba(3, 10, 6, .55) 44%, transparent 66%),
-    linear-gradient(to right, rgba(3, 10, 6, .6), transparent 48%),
-    linear-gradient(to bottom, rgba(3, 10, 6, .55), transparent 22%),
-    radial-gradient(ellipse at center, transparent 55%, rgba(3, 10, 6, .45));
+  background: linear-gradient(to top, rgba(3, 10, 6, .55), transparent 40%);
   content: "";
 }
 
 .project-visit {
   position: absolute;
   z-index: 2;
-  top: 26px;
-  right: clamp(20px, 5vw, 72px);
+  bottom: 18px;
+  left: 18px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -722,30 +732,15 @@ a:focus-visible {
 }
 
 .scene-credits {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  right: clamp(20px, 5vw, 72px);
-  bottom: clamp(28px, 6svh, 64px);
-  left: clamp(20px, 5vw, 72px);
-  display: grid;
-  grid-template-columns: 1fr minmax(280px, 400px);
-  grid-template-areas:
-    "count count"
-    "title about";
-  align-items: end;
-  column-gap: 48px;
-  pointer-events: none;
-}
-
-.scene-credits a {
-  pointer-events: auto;
+  order: 1;
 }
 
 .scene-count {
-  grid-area: count;
   display: flex;
   gap: 18px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   color: var(--muted);
   font-family: "DM Mono", monospace;
   font-size: 12px;
@@ -753,25 +748,24 @@ a:focus-visible {
 }
 
 .scene-credits h3 {
-  grid-area: title;
-  margin: 0;
+  margin: 0 0 22px;
   font-family: "Syne", sans-serif;
-  font-size: clamp(44px, 6.4vw, 104px);
+  font-size: clamp(36px, 4.2vw, 68px);
   font-weight: 800;
-  line-height: .9;
-  letter-spacing: -.07em;
+  line-height: .95;
+  letter-spacing: -.06em;
   text-wrap: balance;
 }
 
 .scene-about {
-  grid-area: about;
+  max-width: 420px;
 }
 
 .scene-about p {
   margin: 0;
   color: #d6e2da;
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .scene-about small {
@@ -1147,7 +1141,7 @@ html.lenis {
     font-size: clamp(38px, 9vw, 64px);
   }
 
-  /* No celular e no tablet, o site aparece inteiro num quadro e o letreiro fica embaixo. */
+  /* No celular e no tablet, o quadro fica em cima e o letreiro embaixo. */
   .scene-inner {
     display: flex;
     flex-direction: column;
@@ -1157,27 +1151,16 @@ html.lenis {
   }
 
   .scene-frame {
-    position: relative;
-    inset: auto;
+    order: 0;
     flex: none;
-    aspect-ratio: 4 / 3;
+    width: 100%;
     border-radius: 4px;
-  }
-
-  .scene-frame::after {
-    background: linear-gradient(to top, rgba(3, 10, 6, .6), transparent 45%);
+    box-shadow: none;
   }
 
   .project-visit {
-    top: auto;
-    right: auto;
     bottom: 14px;
     left: 14px;
-  }
-
-  .scene-credits {
-    position: static;
-    display: block;
   }
 
   .scene-count {

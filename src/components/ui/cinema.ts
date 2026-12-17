@@ -105,7 +105,7 @@ export function useCinema(root: RefObject<HTMLElement | null>, enabled: boolean)
         gsap.timeline({ scrollTrigger: { trigger: mark, start: "top bottom", end: "top top", scrub: true } })
           .fromTo(scene.querySelector(".scene-frame"),
             { clipPath: wide ? "inset(14% 18% 14% 18% round 10px)" : "inset(7% 7% 7% 7% round 8px)" },
-            { clipPath: wide ? "inset(0% 0% 0% 0% round 0px)" : "inset(0% 0% 0% 0% round 4px)", ease: "none" }, 0)
+            { clipPath: wide ? "inset(0% 0% 0% 0% round 6px)" : "inset(0% 0% 0% 0% round 4px)", ease: "none" }, 0)
           .fromTo(scene.querySelector(".scene-frame img"), { scale: 1.22 }, { scale: 1, ease: "none" }, 0);
 
         gsap.from(scene.querySelectorAll(".scene-credits > *"), {
